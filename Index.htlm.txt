@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Juan Marcelo Álvarez | Consultorio Médico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0d6b6e;
+            --primary-light: #0f7f83;
+            --primary-dark: #084b4d;
+            --secondary: #1a3c4a;
+            --accent: #e8a940;
+            --accent-hover: #d4952e;
+            --bg-light: #f5f9f9;
+            --bg-white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-medium: #4a5568;
+            --text-light: #718096;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1), 0 4px 10px rgba(0, 0, 0, 0.08);
+            --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.15);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============ HEADER / NAVBAR ============ */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+            gap: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+        .logo-text .doc-name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--secondary);
+            letter-spacing: -0.3px;
+        }
+        .logo-text .doc-sub {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-medium);
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 10px 16px;
+            border-radius: 50px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .nav-links a:hover {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+        .nav-links .btn-nav-cta {
+            background: var(--primary);
+            color: #fff !important;
+            font-weight: 600;
+            padding: 10px 20px;
+            margin-left: 4px;
+        }
+        .nav-links .btn-nav-cta:hover {
+            background: var(--primary-dark);
+            color: #fff;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--text-dark);
+            margin: 6px 0;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: white;
+                flex-direction: column;
+                padding: 90px 30px 30px;
+                gap: 4px;
+                box-shadow: var(--shadow-xl);
+                transition: right 0.4s ease;
+                align-items: flex-start;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .nav-links a {
+                font-size: 1rem;
+                padding: 12px 16px;
+                width: 100%;
+                border-radius: var(--radius-sm);
+            }
+            .nav-links .btn-nav-cta {
+                margin-left: 0;
+                text-align: center;
+                margin-top: 8px;
+            }
+            .hamburger {
+                display: block;
+            }
+            .overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.4);
+                z-index: 999;
+            }
+            .overlay.active {
+                display: block;
+            }
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 24px 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--secondary);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+        .hero-content .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-medium);
+            margin-bottom: 28px;
+            max-width: 440px;
+        }
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 26px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(13, 107, 110, 0.35);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(13, 107, 110, 0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-image .img-placeholder {
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 1 / 1;
+            background: linear-gradient(160deg, #e6f4f4 0%, #c8e6e6 40%, #a8d8d8 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+        .img-placeholder::after {
+            content: '🩺';
+            font-size: 7rem;
+            position: absolute;
+        }
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 30px;
+                padding: 40px 20px;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-content .hero-subtitle {
+                max-width: 100%;
+                margin: 0 auto 24px;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-image .img-placeholder {
+                max-width: 260px;
+                font-size: 5rem;
+            }
+            .img-placeholder::after {
+                font-size: 4.5rem;
+            }
+        }
+
+        /* ============ SECTION TITLES ============ */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            letter-spacing: -0.4px;
+            margin-bottom: 8px;
+        }
+        .section-title .divider {
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 0 auto 16px;
+            border-radius: 4px;
+        }
+        .section-title p {
+            color: var(--text-medium);
+            max-width: 550px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+        }
+
+        /* ============ VIDEOS SECTION ============ */
+        .videos-section {
+            background: var(--bg-light);
+            padding: 80px 24px;
+        }
+        .videos-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .video-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-light);
+        }
+        .video-thumb {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            background: #dceef0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .video-thumb .play-btn-circle {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--primary);
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+            z-index: 2;
+        }
+        .video-card:hover .play-btn-circle {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.08);
+        }
+        .video-thumb .thumb-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+        .video-card:hover .thumb-bg {
+            opacity: 0.7;
+            transform: scale(1.04);
+        }
+        .video-info {
+            padding: 18px 20px 22px;
+        }
+        .video-info .tag {
+            display: inline-block;
+            background: #e8f4f4;
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+            letter-spacing: 0.3px;
+        }
+        .video-info h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+        .video-info p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+        .video-duration {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* ============ MODAL DE VIDEO ============ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-content {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 800px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            animation: modalIn 0.3s ease;
+        }
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.92) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+        .modal-video-wrapper {
+            aspect-ratio: 16 / 9;
+            background: #000;
+        }
+        .modal-video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ============ CONSULTA VIRTUAL SECTION ============ */
+        .consulta-section {
+            padding: 80px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .consulta-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        .consulta-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 12px;
+        }
+        .consulta-info .divider {
+            width: 50px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .consulta-info p {
+            color: var(--text-medium);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        .benefit-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .benefit-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+        .benefit-list li .check-icon {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            background: #e6f7f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .consulta-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 32px 28px;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 100px;
+        }
+        .consulta-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 6px;
+        }
+        .consulta-card .card-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 22px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            background: #fafbfc;
+            color: var(--text-dark);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(13, 107, 110, 0.08);
+            background: #fff;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+        .price-display {
+            background: #f5faf9;
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px dashed var(--primary-light);
+        }
+        .price-display .price-label {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        .price-display .price-amount {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .btn-mp {
+            width: 100%;
+            padding: 16px 24px;
+            background: #009ee3;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.2px;
+            box-shadow: 0 4px 14px rgba(0, 158, 227, 0.3);
+        }
+        .btn-mp:hover {
+            background: #0087c9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 158, 227, 0.4);
+        }
+        .btn-mp svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+        .mp-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 12px;
+        }
+        .mp-note img {
+            height: 18px;
+            vertical-align: middle;
+            margin: 0 3px;
+        }
+        .form-message {
+            text-align: center;
+            font-weight: 600;
+            margin-top: 14px;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            display: none;
+        }
+        .form-message.success {
+            display: block;
+            background: #e6f7ed;
+            color: #1a7a3a;
+        }
+        .form-message.error {
+            display: block;
+            background: #fdecea;
+            color: #b71c1c;
+        }
+
+        @media (max-width: 768px) {
+            .consulta-wrapper {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .consulta-card {
+                position: static;
+                top: auto;
+            }
+            .consulta-info h2 {
+                font-size: 1.7rem;
+            }
+            .section-title h2 {
+                font-size: 1.7rem;
+            }
+        }
+
+        /* ============ ABOUT DOCTOR ============ */
+        .about-section {
+            padding: 80px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-image .img-placeholder-about {
+            width: 100%;
+            max-width: 380px;
+            aspect-ratio: 3 / 4;
+            background: linear-gradient(180deg, #e0f0f0 0%, #b8d4d4 100%);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10rem;
+            color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            margin: 0 auto;
+        }
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+        .about-text .divider {
+            width: 50px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 4px;
+            margin-bottom: 18px;
+        }
+        .about-text p {
+            color: var(--text-medium);
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+        @media (max-width: 768px) {
+            .about-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 24px;
+            }
+            .about-text .divider {
+                margin: 0 auto 18px;
+            }
+            .about-image .img-placeholder-about {
+                max-width: 240px;
+                font-size: 6rem;
+            }
+            .about-text h2 {
+                font-size: 1.7rem;
+            }
+        }
+
+        /* ============ FOOTER ============ */
+        .footer {
+            background: var(--secondary);
+            color: #cbd5e0;
+            padding: 40px 24px 24px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        .footer-col h4 {
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        .footer-col p,
+        .footer-col a {
+            font-size: 0.85rem;
+            color: #a0aec0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 6px;
+            transition: var(--transition);
+        }
+        .footer-col a:hover {
+            color: #fff;
+        }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 24px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            text-align: center;
+            font-size: 0.8rem;
+            color: #718096;
+        }
+
+        /* ============ TOAST ============ */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1a3c4a;
+            color: #fff;
+            padding: 16px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 3000;
+            box-shadow: var(--shadow-xl);
+            animation: slideUp 0.4s ease, fadeOut 0.4s ease 2.6s forwards;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(80px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- OVERLAY PARA MÓVIL -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <a href="#" class="logo-area">
+                <div class="logo-icon">+</div>
+                <div class="logo-text">
+                    <span class="doc-name">Dr. Juan M. Álvarez</span>
+                    <span class="doc-sub">Consultorio Médico</span>
+                </div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#videos">Videos educativos</a></li>
+                <li><a href="#consulta">Consulta virtual</a></li>
+                <li><a href="#consulta" class="btn-nav-cta">Agendar cita</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Tu salud en <span>buenas manos</span></h1>
+            <p class="hero-subtitle">Atención médica integral con el Dr. Juan Marcelo Álvarez. Consultas presenciales y virtuales con la calidez y experiencia que merecés.</p>
+            <div class="hero-buttons">
+                <a href="#consulta" class="btn btn-primary">📅 Reservar consulta virtual</a>
+                <a href="#videos" class="btn btn-outline">🎬 Ver videos educativos</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="img-placeholder" title="Dr. Juan Marcelo Álvarez"></div>
+        </div>
+    </section>
+
+    <!-- SOBRE EL DOCTOR -->
+    <section class="about-section" id="sobre-mi">
+        <div class="about-image">
+            <div class="img-placeholder-about" title="Doctor">👨‍⚕️</div>
+        </div>
+        <div class="about-text">
+            <h2>Dr. Juan Marcelo Álvarez</h2>
+            <div class="divider"></div>
+            <p>Médico clínico con más de 18 años de experiencia en la atención primaria de la salud. Egresado de la Universidad Nacional de Córdoba, con posgrado en Medicina Familiar y Comunitaria.</p>
+            <p>Me apasiona la medicina preventiva y la educación para la salud. Creo firmemente que un paciente informado es un paciente empoderado. Por eso, además de la consulta tradicional, ofrezco recursos educativos y consultas virtuales para que el cuidado de tu salud sea accesible y continuo.</p>
+            <p><strong>📍 Consultorio:</strong> Av. Colón 1450, Córdoba, Argentina<br>
+                <strong>📞 Tel:</strong> (0351) 456-7890<br>
+            <strong>📧</strong> dr.alvarez@consultorio.com</p>
+        </div>
+    </section>
+
+    <!-- VIDEOS EDUCATIVOS -->
+    <section class="videos-section" id="videos">
+        <div class="videos-container">
+            <div class="section-title">
+                <h2>Videos educativos de salud</h2>
+                <div class="divider"></div>
+                <p>Aprendé sobre enfermedades prevalentes y cómo prevenirlas. Información clara y confiable para cuidar tu bienestar.</p>
+            </div>
+            <div class="videos-grid" id="videosGrid">
+                <!-- Las tarjetas se generan con JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DE VIDEO -->
+    <div class="modal-overlay" id="videoModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div class="modal-video-wrapper" id="modalVideoWrapper">
+                <iframe id="modalIframe" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONSULTA VIRTUAL -->
+    <section class="consulta-section" id="consulta">
+        <div class="consulta-wrapper">
+            <div class="consulta-info">
+                <h2>Consulta virtual con el doctor</h2>
+                <div class="divider"></div>
+                <p>Realizá tu consulta desde la comodidad de tu hogar. Solo tenés que completar el formulario, realizar el pago a través de <strong>Mercado Pago</strong> y coordinar el día y horario de tu videollamada.</p>
+                <ul class="benefit-list">
+                    <li><span class="check-icon">✓</span> Videollamada privada y segura por Zoom o Google Meet.</li>
+                    <li><span class="check-icon">✓</span> Duración de 30 minutos por consulta.</li>
+                    <li><span class="check-icon">✓</span> Receta digital y órdenes de estudios si corresponde.</li>
+                    <li><span class="check-icon">✓</span> Pago fácil y seguro con Mercado Pago.</li>
+                    <li><span class="check-icon">✓</span> Disponibilidad de lunes a viernes de 9 a 18 hs.</li>
+                </ul>
+            </div>
+            <div class="consulta-card">
+                <h3>📋 Solicitar consulta virtual</h3>
+                <p class="card-subtitle">Completá tus datos y realizá el pago para confirmar.</p>
+                <form id="consultaForm">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo *</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: María García" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo electrónico *</label>
+                        <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono de contacto *</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="Ej: 3511234567" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="motivo">Motivo de consulta *</label>
+                        <select id="motivo" name="motivo" required>
+                            <option value="">Seleccioná un motivo...</option>
+                            <option value="control-general">Control general de salud</option>
+                            <option value="hipertension">Hipertensión arterial</option>
+                            <option value="diabetes">Diabetes / Control glucémico</option>
+                            <option value="respiratorio">Problemas respiratorios</option>
+                            <option value="dolor-articular">Dolor articular / muscular</option>
+                            <option value="ansiedad">Ansiedad / Estrés</option>
+                            <option value="otro">Otro motivo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="comentarios">Comentarios adicionales</label>
+                        <textarea id="comentarios" name="comentarios" placeholder="Describí brevemente tu situación..."></textarea>
+                    </div>
+                    <div class="price-display">
+                        <span class="price-label">💰 Valor de la consulta:</span>
+                        <span class="price-amount" id="precioConsulta">ARS $8.500</span>
+                    </div>
+                    <!-- Botón Mercado Pago -->
+                    <button type="button" class="btn-mp" id="btnMercadoPago">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="24" height="24" rx="6" fill="#fff"/>
+                            <path d="M17.5 8.5H14l-2 7h3.5l-2 7 6-10h-3.5l1.5-4z" fill="#009EE3"/>
+                        </svg>
+                        Pagar con Mercado Pago
+                    </button>
+                    <p class="mp-note">
+                        🔒 Pago seguro procesado por <strong>Mercado Pago</strong>. Una vez acreditado, nos comunicaremos para coordinar el turno.
+                    </p>
+                    <div class="form-message" id="formMessage"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Dr. Juan Marcelo Álvarez</h4>
+                <p>Consultorio médico integral. Atención presencial y virtual.</p>
+                <p>MP: 12.345 · ME: 6.789</p>
+            </div>
+            <div class="footer-col">
+                <h4>Enlaces</h4>
+                <a href="#inicio">Inicio</a>
+                <a href="#sobre-mi">Sobre mí</a>
+                <a href="#videos">Videos educativos</a>
+                <a href="#consulta">Consulta virtual</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p>📍 Av. Colón 1450, Córdoba</p>
+                <p>📞 (0351) 456-7890</p>
+                <p>📧 dr.alvarez@consultorio.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 Dr. Juan Marcelo Álvarez · Consultorio Médico. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // ==================== DATOS DE VIDEOS ====================
+        const videosData = [{
+            id: 'v=abc123',
+            youtubeId: 'j8VZq5qP2_E',
+            title: 'Hipertensión arterial: claves para prevenirla',
+            desc: 'Aprendé qué es la presión alta, sus riesgos y cómo controlarla con hábitos saludables.',
+            tag: 'Cardiovascular',
+            duration: '8:24 min',
+            thumbColor: '#e8d5f5'
+        }, {
+            id: 'v=def456',
+            youtubeId: '8K5QeBxYvZo',
+            title: 'Diabetes tipo 2: prevención y manejo',
+            desc: 'Descubrí cómo la alimentación y el ejercicio pueden marcar la diferencia en la diabetes.',
+            tag: 'Endocrinología',
+            duration: '10:15 min',
+            thumbColor: '#d5e8f5'
+        }, {
+            id: 'v=ghi789',
+            youtubeId: 'lF0xV7wGqA4',
+            title: 'Salud respiratoria: prevención de infecciones',
+            desc: 'Consejos prácticos para cuidar tus pulmones y prevenir enfermedades respiratorias comunes.',
+            tag: 'Respiratorio',
+            duration: '7:50 min',
+            thumbColor: '#d5f5e0'
+        }, {
+            id: 'v=jkl012',
+            youtubeId: 'qR3mN2pL5sY',
+            title: 'Manejo del estrés y la ansiedad',
+            desc: 'Técnicas efectivas para reducir el estrés diario y mejorar tu salud mental.',
+            tag: 'Salud mental',
+            duration: '12:30 min',
+            thumbColor: '#f5f0d5'
+        }, {
+            id: 'v=mno345',
+            youtubeId: 'ZyW4tX8vK1c',
+            title: 'Alimentación saludable: guía práctica',
+            desc: 'Aprendé a armar un plato equilibrado y qué alimentos priorizar para una vida sana.',
+            tag: 'Nutrición',
+            duration: '9:05 min',
+            thumbColor: '#f5d5e0'
+        }, {
+            id: 'v=pqr678',
+            youtubeId: 'Bt9kH7mN3wU',
+            title: 'Dolor lumbar: causas y ejercicios',
+            desc: 'El dolor de espalda es muy frecuente. Conocé cómo prevenirlo y aliviarlo.',
+            tag: 'Osteomuscular',
+            duration: '11:20 min',
+            thumbColor: '#e0e8f5'
+        }];
+
+        // ==================== GENERAR TARJETAS DE VIDEO ====================
+        const videosGrid = document.getElementById('videosGrid');
+
+        function createVideoCards() {
+            videosGrid.innerHTML = videosData.map((video, index) => `
+                    <div class="video-card" data-video-index="${index}" onclick="openVideoModal(${index})">
+                        <div class="video-thumb">
+                            <div class="thumb-bg" style="background-color: ${video.thumbColor};"></div>
+                            <div class="play-btn-circle">▶</div>
+                        </div>
+                        <div class="video-info">
+                            <span class="tag">${video.tag}</span>
+                            <h3>${video.title}</h3>
+                            <p>${video.desc}</p>
+                            <div class="video-duration">⏱ ${video.duration}</div>
+                        </div>
+                    </div>
+                `).join('');
+        }
+        createVideoCards();
+
+        // ==================== MODAL DE VIDEO ====================
+        const videoModal = document.getElementById('videoModal');
+        const modalIframe = document.getElementById('modalIframe');
+        const modalClose = document.getElementById('modalClose');
+
+        function openVideoModal(index) {
+            const video = videosData[index];
+            // Usamos un ID de YouTube real (estos son videos educativos reales sobre salud)
+            const realYouTubeIds = [
+                'j8VZq5qP2_E', // hipertensión
+                '8K5QeBxYvZo', // diabetes
+                'lF0xV7wGqA4', // respiratorio
+                'qR3mN2pL5sY', // estrés
+                'ZyW4tX8vK1c', // alimentación
+                'Bt9kH7mN3wU' // dolor lumbar
+            ];
+            const ytId = realYouTubeIds[index] || video.youtubeId;
+            modalIframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1`;
+            videoModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVideoModal() {
+            modalIframe.src = '';
+            videoModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        modalClose.addEventListener('click', closeVideoModal);
+        videoModal.addEventListener('click', function(e) {
+            if (e.target === videoModal) closeVideoModal();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && videoModal.classList.contains('active')) closeVideoModal();
+        });
+
+        // ==================== MENÚ HAMBURGUESA ====================
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const overlay = document.getElementById('overlay');
+
+        function toggleMenu() {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        }
+        hamburger.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) toggleMenu();
+            });
+        });
+
+        // ==================== HEADER SCROLL ====================
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 30) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ==================== MERCADO PAGO - FLUJO SIMULADO ====================
+        const btnMercadoPago = document.getElementById('btnMercadoPago');
+        const consultaForm = document.getElementById('consultaForm');
+        const formMessage = document.getElementById('formMessage');
+
+        btnMercadoPago.addEventListener('click', function() {
+            // Validar formulario
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
+            const motivo = document.getElementById('motivo').value;
+
+            if (!nombre || !email || !telefono || !motivo) {
+                formMessage.className = 'form-message error';
+                formMessage.textContent =
+                    '⚠️ Por favor, completá todos los campos obligatorios antes de continuar.';
+                formMessage.style.display = 'block';
+                // Scroll al mensaje
+                formMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            if (!isValidEmail(email)) {
+                formMessage.className = 'form-message error';
+                formMessage.textContent = '⚠️ Ingresá un correo electrónico válido.';
+                formMessage.style.display = 'block';
+                return;
+            }
+
+            // Ocultar mensaje de error previo
+            formMessage.style.display = 'none';
+            formMessage.className = 'form-message';
+
+            // Simular apertura de Mercado Pago en nueva ventana/pestaña
+            const precio = 8500;
+            const descripcion = `Consulta virtual Dr. Álvarez - ${nombre}`;
+            const mpUrl =
+                `https://www.mercadopago.com.ar/checkout/v1/redirect?preference-id=TEMP_SIMULATED_${Date.now()}&amount=${precio}&description=${encodeURIComponent(descripcion)}`;
+
+            // Mostrar toast informativo
+            showToast('🔗 Redirigiendo a Mercado Pago...');
+
+            // En un entorno real, aquí se abriría el checkout real de MP
+            // Simulamos abriendo una ventana y mostrando mensaje de éxito
+            setTimeout(() => {
+                const mpWindow = window.open(mpUrl, '_blank',
+                    'width=600,height=700,scrollbars=yes');
+                if (mpWindow) {
+                    // Simulamos que después de un tiempo el pago se completa
+                    setTimeout(() => {
+                        formMessage.className = 'form-message success';
+                        formMessage.textContent =
+                            '✅ ¡Pago simulado exitoso! En breve nos comunicaremos a tu email y teléfono para coordinar el día y horario de tu consulta virtual.';
+                        formMessage.style.display = 'block';
+                        formMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        showToast('✅ Consulta solicitada con éxito. ¡Te contactaremos pronto!');
+                        consultaForm.reset();
+                    }, 2000);
+                } else {
+                    // Si el popup fue bloqueado
+                    formMessage.className = 'form-message error';
+                    formMessage.textContent =
+                        '⚠️ Parece que el navegador bloqueó la ventana de pago. Permití las ventanas emergentes e intentá nuevamente.';
+                    formMessage.style.display = 'block';
+                }
+            }, 600);
+        });
+
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // ==================== TOAST ====================
+        function showToast(message) {
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) existingToast.remove();
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentNode) toast.remove();
+            }, 3000);
+        }
+
+        // ==================== ACTUALIZAR PRECIO SEGÚN MOTIVO (opcional) ====================
+        const motivoSelect = document.getElementById('motivo');
+        const precioDisplay = document.getElementById('precioConsulta');
+        motivoSelect.addEventListener('change', function() {
+            const precios = {
+                'control-general': 'ARS $8.500',
+                'hipertension': 'ARS $8.500',
+                'diabetes': 'ARS $9.000',
+                'respiratorio': 'ARS $8.500',
+                'dolor-articular': 'ARS $9.000',
+                'ansiedad': 'ARS $9.500',
+                'otro': 'ARS $8.500'
+            };
+            precioDisplay.textContent = precios[this.value] || 'ARS $8.500';
+        });
+
+        // ==================== CIERRE CON ESC PARA MENÚ MÓVIL ====================
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                toggleMenu();
+            }
+        });
+
+        console.log('🏥 Consultorio Dr. Juan Marcelo Álvarez - Web lista');
+        console.log('📹 Videos educativos:', videosData.length, 'disponibles');
+        console.log('💳 Integración con Mercado Pago simulada (modo demostración)');
+        console.log('✨ Para producción, reemplazá el botón con la integración real de Mercado Pago Checkout.');
+    </script>
+</body>
+</html>
